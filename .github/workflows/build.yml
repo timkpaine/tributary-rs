@@ -21,17 +21,13 @@ jobs:
         event-name: [push]
 
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions-rs/toolchain@v1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
       with:
-        profile: minimal
         toolchain: nightly
         components: clippy
-        override: true
 
-    - uses: actions-rs/cargo@v1
-      with:
-        command: check
+    - run: cargo check
 
     - name: Install dependencies
       run: |
@@ -51,7 +47,7 @@ jobs:
       if: ${{ matrix.os == 'ubuntu-latest' }}
 
     - name: Upload test results
-      uses: EnricoMi/publish-unit-test-result-action@v2
+      uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
       with:
         check_name: Test Results
         github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -59,7 +55,7 @@ jobs:
       if: ${{ matrix.os == 'ubuntu-latest' }}
 
     - name: Upload to CodeCov
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       with:
         files: ./coverage.info
         fail_ci_if_error: true
